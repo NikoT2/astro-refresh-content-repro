@@ -1,0 +1,11 @@
+{
+  "name": "astro-refresh-content-repro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "repro": "node repro.mjs"
+  },
+  "dependencies": {
+    "astro": "7.5.3"
+  }
+}
