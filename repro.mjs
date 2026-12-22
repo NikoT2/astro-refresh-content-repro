@@ -45,13 +45,16 @@ console.log('content config: loading');
 
 await writeFile('note.txt', 'new');
 
+let refresh;
 if (order === 'during') {
-	await globalThis.refreshContent({ loaders: ['note-loader'] });
-	console.log('refreshContent() resolved while the config was loading');
+	// Not awaited yet: the call may wait for the config, which is only released below.
+	refresh = globalThis.refreshContent({ loaders: ['note-loader'] });
+	console.log('refreshContent() called while the config was loading');
 }
 
 release.resolve();
 await evaluated.promise;
+await refresh;
 // Generous settling time: long enough for the config to finish loading and for any sync to follow.
 await delay(3000);
 console.log('content config: loaded');
